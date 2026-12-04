@@ -1,0 +1,81 @@
+cd ~/discovery_piscine/cell01
+mkdir ex04
+cd ex04
+cat << 'EOF' > basics.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basics</title>
+    <style>
+        body {
+            background-color: pink;
+            margin: 0;
+            padding: 20px;
+        }
+        .page-title {
+            color: white;
+            text-align: center;
+            font-size: 3.5rem;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        .shops-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .shop-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .shop-card img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            background-color: #ffffff;
+        }
+        .shop-card a {
+            color: #111111;
+            font-size: 1.1rem;
+        }
+        hr.divider {
+            border: none;
+            border-top: 2px solid #000000;
+            width: 100%;
+            margin: 40px 0 16px 0;
+        }
+        .footer-credit {
+            text-align: right;
+            font-style: italic;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">Piscine &amp; Shop!</h1>
+
+    <div class="shops-container">
+        <div class="shop-card">
+            <img src="shop1.jpg" alt="Shop 1" onerror="this.src='https://placehold.co/280x200/ffffff/111111?text=Online+Shop+1'">
+            <a href="https://www.amazon.com" target="_blank">Shop 1</a>
+        </div>
+        <div class="shop-card">
+            <img src="shop2.jpg" alt="Shop 2" onerror="this.src='https://placehold.co/280x200/ffffff/111111?text=Online+Shop+2'">
+            <a href="https://www.ebay.com" target="_blank">Shop 2</a>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <p class="footer-credit">&copy; your_login 2026</p>
+</body>
+</html>
+EOF
