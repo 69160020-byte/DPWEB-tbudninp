@@ -1,0 +1,89 @@
+cd ~/discovery_piscine/cell03/ex03bis
+cp ../ex03/todo.css .
+
+cat << 'EOF' > todo.js
+$(function () {
+    const $listContainer = $("#ft_list");
+    const $newBtn = $("#new-btn");
+    const COOKIE_NAME = "ft_todo_list_jq";
+
+    function saveTodosToCookie() {
+        const items = $listContainer.children(".todo-item").map(function () {
+            return $(this).text();
+        }).get();
+        const encoded = encodeURIComponent(JSON.stringify(items));
+        document.cookie = `${COOKIE_NAME}=${encoded}; path=/; max-age=31536000`;
+    }
+
+    function loadTodosFromCookie() {
+        const cookies = document.cookie ? document.cookie.split("; ") : [];
+        const target = cookies.find((row) => row.startsWith(`${COOKIE_NAME}=`));
+        if (!target) {
+            return [];
+        }
+        try {
+            const value = decodeURIComponent(target.split("=").slice(1).join("="));
+            const parsed = JSON.parse(value);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function createTodoElement(text) {
+        const $item = $("<div></div>").addClass("todo-item").text(text);
+        $item.on("click", function () {
+            const shouldDelete = confirm("Do you want to remove this TO DO item?");
+            if (shouldDelete) {
+                $item.remove();
+                saveTodosToCookie();
+            }
+        });
+        return $item;
+    }
+
+    function addTodoToTop(text) {
+        const trimmed = text.trim();
+        if (!trimmed) {
+            return;
+        }
+        $listContainer.prepend(createTodoElement(trimmed));
+        saveTodosToCookie();
+    }
+
+    $newBtn.on("click", function () {
+        const input = prompt("Enter a new TO DO:");
+        if (input !== null && input.trim() !== "") {
+            addTodoToTop(input);
+        }
+    });
+
+    const savedTodos = loadTodosFromCookie();
+    savedTodos.reverse().forEach((text) => {
+        $listContainer.prepend(createTodoElement(text));
+    });
+});
+EOF
+
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do or not to do</title>
+    <link rel="stylesheet" href="todo.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <main class="todo-app">
+        <div class="todo-header">
+            <h1>TO DO List</h1>
+            <button id="new-btn" type="button">New</button>
+        </div>
+        <div id="ft_list"></div>
+    </main>
+    <script src="todo.js"></script>
+</body>
+</html>
+EOF
