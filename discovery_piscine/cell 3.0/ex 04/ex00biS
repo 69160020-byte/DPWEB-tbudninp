@@ -1,0 +1,35 @@
+cd ~/discovery_piscine/cell03/ex00bis
+cp ../ex00/background.css .
+
+cat << 'EOF' > background.js
+$(function () {
+    function getRandomHexColor() {
+        const hex = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
+        return `#${hex}`;
+    }
+
+    $("#change-bg-btn").on("click", function () {
+        const randomColor = getRandomHexColor();
+        $("body").css("background-color", randomColor);
+        $("#color-code").text(randomColor.toUpperCase());
+    });
+});
+EOF
+
+cat << 'EOF' > background.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change background</title>
+    <link rel="stylesheet" href="background.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <button id="change-bg-btn" type="button">Change background</button>
+    <span id="color-code">#FFFFFF</span>
+    <script src="background.js"></script>
+</body>
+</html>
+EOF
