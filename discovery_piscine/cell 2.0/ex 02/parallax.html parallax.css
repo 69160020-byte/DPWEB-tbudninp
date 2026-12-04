@@ -1,0 +1,100 @@
+cd ~/discovery_piscine/cell02
+mkdir ex02
+cd ex02
+
+cat << 'EOF' > parallax.css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.parallax-section {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-bg {
+    background-image: url("bg1.jpg"), url("https://placehold.co/1600x900/1e293b/ffffff?text=Parallax+Image+1");
+}
+
+.bottom-bg {
+    background-image: url("bg2.jpg"), url("https://placehold.co/1600x900/0f172a/ffffff?text=Parallax+Image+2");
+}
+
+.parallax-caption {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 16px 28px;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    max-width: 80%;
+}
+
+.dark-section {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 90px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 45vh;
+}
+
+.dark-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.dark-section p {
+    font-size: 1.1rem;
+    color: #e5e7eb;
+    max-width: 640px;
+    line-height: 1.6;
+}
+EOF
+
+cat << 'EOF' > parallax.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax</title>
+    <link rel="stylesheet" href="parallax.css">
+</head>
+<body>
+    <!-- ส่วนที่ 1: ภาพพื้นหลังแรก + ข้อความสั้นตรงกลาง -->
+    <section class="parallax-section hero-bg">
+        <div class="parallax-caption">Welcome to Parallax</div>
+    </section>
+
+    <!-- ส่วนที่ 2: กล่องสีดำ + ข้อความที่เลือก -->
+    <section class="dark-section">
+        <h2>Middle Section</h2>
+        <p>Scroll down to explore the second parallax background image at the bottom of the page.</p>
+    </section>
+
+    <!-- ส่วนที่ 3: ภาพที่สองด้านล่างสุด + ข้อความตรงกลาง -->
+    <section class="parallax-section bottom-bg">
+        <div class="parallax-caption">Bottom Parallax View</div>
+    </section>
+</body>
+</html>
+EOF
