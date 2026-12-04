@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELENG - ร้านอุปกรณ์ฟุตบอล</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- แถบด้านซ้าย: โปรไฟล์และข้อมูลผู้สร้าง -->
+        <aside class="left-sidebar">
+            <div class="profile-box">
+                <img src="images/profile.jpg" alt="ผู้สร้างร้าน SELENG" onerror="this.src='https://placehold.co/200x200/dc2626/ffffff?text=SELENG'">
+            </div>
+            <div class="creator-info">
+                <p><strong>ผู้สร้าง:</strong> <span>ธีร์ปวีณ บุษย์นิลเพชร</span></p>
+                <p><strong>ทีม:</strong> <span>SELENG Football</span></p>
+                <p><strong>ติดต่อ:</strong> <span>@seleng_shop</span></p>
+            </div>
+            <div class="cart-summary">
+                <h3>ตะกร้าสินค้า (<span id="cart-count">0</span>)</h3>
+                <p>ยอดรวม: <span id="cart-total">0</span> บาท</p>
+                <button id="clear-cart-btn" class="btn-outline">ล้างตะกร้า</button>
+            </div>
+        </aside>
+
+        <!-- ส่วนตรงกลาง: Header และพื้นที่แสดงสินค้า -->
+        <main class="main-content">
+            <header class="site-header">
+                <h1>S E L E N G</h1>
+                <p class="subtitle">Football Equipment & Gear Store</p>
+            </header>
+
+            <section class="product-section">
+                <div class="section-bar">
+                    <h2 id="current-category-title">สินค้าทั้งหมด</h2>
+                    <input type="text" id="search-input" placeholder="ค้นหาชื่อสินค้า...">
+                </div>
+                <div id="product-grid" class="product-grid"></div>
+            </section>
+        </main>
+
+        <!-- แถบด้านขวา: เมนูหมวดหมู่ (Category) -->
+        <nav class="right-sidebar">
+            <h2>Category</h2>
+            <ul id="category-menu" class="category-list">
+                <li><button class="cat-btn active" data-category="all">ทั้งหมด</button></li>
+                <li><button class="cat-btn" data-category="boots">รองเท้า</button></li>
+                <li><button class="cat-btn" data-category="socks">ถุงเท้า</button></li>
+                <li><button class="cat-btn" data-category="balls">บอล</button></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- แถบส่วนท้ายสีเทาเข้มด้านล่าง -->
+    <footer class="site-footer">
+        จัดทำโดย ธีร์ปวีณ บุษย์นิลเพชร | 42 Bangkok Discovery Piscine Rush Project
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
