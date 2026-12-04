@@ -1,0 +1,59 @@
+cd ~/discovery_piscine/cell01
+mkdir ex06
+cd ex06
+cat << 'EOF' > responsive.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+        table.resp-table {
+            width: 100%;
+            height: 100vh;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        table.resp-table td {
+            border: 1px solid #333333;
+            padding: 12px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .cell-left {
+            background-color: #c5c87e;
+        }
+        .cell-right {
+            background-color: #f4beaa;
+        }
+        @media (max-width: 600px) {
+            table.resp-table tr {
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+            }
+            table.resp-table td {
+                flex: 1;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <table class="resp-table">
+        <tr>
+            <td class="cell-left">First cell</td>
+            <td class="cell-right">Second cell</td>
+        </tr>
+    </table>
+</body>
+</html>
+EOF
