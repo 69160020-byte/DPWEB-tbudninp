@@ -1,0 +1,152 @@
+cd ~/discovery_piscine/cell02
+mkdir ex03
+cd ex03
+
+cat << 'EOF' > card.css
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.profile-card {
+    width: 340px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    text-align: center;
+}
+
+.card-header {
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 16px;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+.info-table td {
+    border: none;
+    padding: 8px 16px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 14px auto 4px;
+    display: block;
+    background-color: #e2e8f0;
+}
+
+.login-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.short-desc {
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.social-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+.social-row img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.contact-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-btn:hover {
+    background-color: #334155;
+}
+EOF
+
+cat << 'EOF' > card.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card</title>
+    <link rel="stylesheet" href="card.css">
+</head>
+<body>
+    <div class="profile-card">
+        <div class="card-header">User Profile</div>
+
+        <table class="info-table">
+            <tr>
+                <td>
+                    <img src="avatar.jpg" alt="Profile picture" class="avatar" onerror="this.src='https://placehold.co/150x150/1e293b/ffffff?text=Avatar'">
+                </td>
+            </tr>
+            <tr>
+                <td class="login-name">your_login</td>
+            </tr>
+            <tr>
+                <td class="short-desc">Sound &amp; Web</td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="social-row">
+                        <a href="https://github.com" target="_blank">
+                            <img src="icon1.png" alt="Social 1" onerror="this.src='https://placehold.co/24x24/0f172a/ffffff?text=G'">
+                        </a>
+                        <a href="https://www.linkedin.com" target="_blank">
+                            <img src="icon2.png" alt="Social 2" onerror="this.src='https://placehold.co/24x24/0284c7/ffffff?text=L'">
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank">
+                            <img src="icon3.png" alt="Social 3" onerror="this.src='https://placehold.co/24x24/db2777/ffffff?text=I'">
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <a href="mailto:contact@example.com" class="contact-btn">Contact</a>
+    </div>
+</body>
+</html>
+EOF
