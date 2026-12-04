@@ -1,0 +1,21 @@
+cd ~/discovery_piscine/cell01
+mkdir ex02
+cd ex02
+cp ../ex01/piscineweb.html .
+cat << 'EOF' > piscineweb.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piscine Web</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Piscine Web</h1>
+    <div style="text-align: center;">
+        <img src="cat1.jpg" alt="Cat 1" style="height: 300px; object-fit: cover;">
+        <img src="cat2.jpg" alt="Cat 2" style="height: 300px; object-fit: cover;">
+    </div>
+</body>
+</html>
+EOF
